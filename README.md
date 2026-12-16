@@ -11,7 +11,7 @@ StudyFlow is a study-planning system for college students. It turns academic tas
 The final product is a single HTML file. No build step, server, account or API key is needed.
 
 ```bash
-git clone https://github.com/Yulinjiang599/sysen-5151-Team-30.git
+git clone https://github.com/sysen5151-fall2026/sysen-5151-Team-30.git
 cd sysen-5151-Team-30
 open "Study Flow/StudyFlow-Final.html"        # macOS; or double-click the file in any desktop browser
 ```
