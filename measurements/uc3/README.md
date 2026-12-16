@@ -10,7 +10,7 @@ script and are **not** timed; only system processing is measured.
 | File | Purpose |
 |---|---|
 | `measure.py` | Playwright test script. Loads the unchanged demo, runs both scenarios, records per-stage timings (ms) and plan checks. Writes JSON. |
-| `studyflow_demo_3.0.html` | The exact demo revision that was tested, unchanged (team file "studyflow_demo 3.0"). `Study Flow/studyflow_demo.html` in this repository is an earlier revision (storage key `studyflow_demo_v2`) and is not the tested file. |
+| `studyflow_demo_3.0.html` | The exact demo revision that was tested, unchanged (team file "studyflow_demo 3.0"). `Study Flow/archive/studyflow_demo_v2.html` in this repository is an earlier revision (storage key `studyflow_demo_v2`) and is not the tested file; the final product is `Study Flow/StudyFlow-Final.html`. |
 | `measured_runs.json` | Raw output of the 60 recorded runs, including each run's generated inputs, task count, and plan signature. |
 | `measured_boundaries.json` | Participant-boundary pass (60 runs): every Student ↔ StudyFlow System message of the UC.3 sequence diagrams timed through the product UI, as handler time and time to the next rendered frame (report Table 10-3a). |
 | `to_csv.py` | Rebuilds `measured_runs.csv` byte-for-byte from the JSON and writes `measured_runs_extended.csv`. |

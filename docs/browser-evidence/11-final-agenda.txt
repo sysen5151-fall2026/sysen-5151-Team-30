@@ -1,0 +1,90 @@
+Browser tab: 2, Title: "StudyFlow — Academic command center", URL: "http://127.0.0.1:8765/studyflow_modular.html".
+0 AXWebArea StudyFlow — Academic command center, URL: 127.0.0.1:8765/studyflow_modular.html
+	1 container
+		2 text S
+		3 text StudyFlow
+		4 text SYSEN 5151 · TEAM 30
+		5 container nav
+			6 button Command center
+			7 button Tasks
+			8 button Capacity
+			9 button Study plan
+			10 button System design
+		11 text PLANNING ENGINE
+		12 text Deterministic v2.0
+		13 text Constraint-safe, explainable, and recalculated from every saved input.
+		14 container
+			74 text CONSTRAINT-SAFE SCHEDULE
+			16 heading Good morning, Alex., Value: 1, ID: greeting
+				38 text Good morning, Alex.
+			18 text Saved locally
+			19 button (disabled) Description: Undo last change, ID: undoBtn
+			20 button Commands ⌘K, ID: paletteBtn
+				21 text Commands
+				22 text ⌘K
+			23 button Product tour, ID: guideBtn
+			24 pop up button (collapsed, settable) Value: Alex Chen, ID: userSelect, Secondary Actions: Expand
+				25 menu
+					26 (selected) Alex Chen
+					27 Maya Patel
+		75 container plan
+			76 heading Generated study plan, Value: 2
+				77 text Generated study plan
+			78 text A seven-day, conflict-aware schedule. Commitments are reserved first.
+			79 button Calendar
+			80 button Agenda
+			81 button What-if, ID: whatIfBtn
+			82 button Regenerate, ID: regenerate
+			83 container planAlert
+				84 text warning
+				85 text Capacity shortfall: 240 unscheduled minutes
+				86 text No double-booking occurred. Test more time or a deadline adjustment in What-if. Linear Algebra Midterm Review
+				87 text 120m short
+				88 text D Browser Check
+				89 text 120m short
+			90 container schedule
+				91 container
+					92 text Friday
+					93 text November 6
+				94 text No scheduled items
+				95 container
+					96 text Saturday
+					97 text November 7
+				98 container
+					99 text 10:00 AM–11:30 AM · Binary Search Tree Assignment 90m study block · progress
+				100 container
+					101 text 11:30 AM–12:00 PM · Binary Search Tree Assignment 30m study block · progress
+				102 container
+					103 text Sunday
+					104 text November 8
+				105 container
+					106 text 9:00 AM–10:00 AM · Binary Search Tree Assignment 60m study block · progress
+				107 container
+					108 text 10:00 AM–11:00 AM · Linear Algebra Midterm Review 60m study block · progress
+				109 container
+					110 text 6:00 PM–7:15 PM · SYSEN 5151 Class Fixed commitment · capacity reserved
+				111 container
+					112 text Monday
+					113 text November 9
+				114 container
+					115 text 6:00 PM–7:30 PM · Course Project Report 90m study block · todo
+				116 container
+					117 text 7:30 PM–8:00 PM · Course Project Report 30m study block · todo
+				118 container
+					119 text Tuesday
+					120 text November 10
+				121 container
+					122 text 4:00 PM–4:45 PM · Project team sync Fixed commitment · capacity reserved
+				123 container
+					124 text 5:30 PM–6:30 PM · Course Project Report 60m study block · todo
+				125 container
+					126 text Wednesday
+					127 text November 11
+				128 text No scheduled items
+				129 container
+					130 text Thursday
+					131 text November 12
+				132 text No scheduled items
+		73 text Plan regenerated from the latest inputs.
+
+The focused UI element is 80 button Agenda

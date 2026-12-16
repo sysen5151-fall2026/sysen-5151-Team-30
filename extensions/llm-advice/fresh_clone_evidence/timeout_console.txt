@@ -1,0 +1,67 @@
+{
+  "executed_at": "2026-12-06T00:12:21.427960+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "node": "v22.16.0",
+  "commit": "19707b31cc3692a2d4516bc8e63cdb1bb19955e0",
+  "source_hashes": {
+    "server.py": "347ffc36329bb734486672585551f87ef637559bb1950a74936177532a466951",
+    "Study Flow/studyflow_demo.html": "9e12ca2600f7451b80617dd7fb4070d8b88fa81c666817032e42c4b6b2f15f82"
+  },
+  "checks": [
+    {
+      "id": "CLONE-HTTP",
+      "status": "PASS",
+      "http": 200,
+      "html_sha256": "9e12ca2600f7451b80617dd7fb4070d8b88fa81c666817032e42c4b6b2f15f82"
+    },
+    {
+      "id": "VM-01",
+      "status": "PASS",
+      "scheduled": 150,
+      "shortfall": 0
+    },
+    {
+      "id": "VM-TIMEOUT",
+      "status": "PASS",
+      "path": "/api/advice",
+      "http_status": 503,
+      "elapsed_s": 25.087441323,
+      "message": "Advice unavailable or rejected. Your study plan is unchanged."
+    },
+    {
+      "id": "VM-CONTAIN",
+      "status": "PASS",
+      "plan_unchanged": true,
+      "storage_unchanged": true
+    },
+    {
+      "id": "VM-REPLAN",
+      "status": "PASS",
+      "scheduled": 150,
+      "shortfall": 60
+    },
+    {
+      "id": "VM-RESTORE",
+      "status": "PASS",
+      "plan_equal": true,
+      "storage_equal": true
+    },
+    {
+      "id": "VM-RECOVERY",
+      "status": "PASS",
+      "path": "/api/advice",
+      "http_status": 200,
+      "elapsed_s": 0.011519051999999646,
+      "message": "Review availability or workload: 60 minutes remain unscheduled.",
+      "model_response": "deterministic HTTP test double"
+    },
+    {
+      "id": "NATIVE-LOAD",
+      "status": "BLOCKED",
+      "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:42257/\nCall log:\n  - navigating to \"http://127.0.0.1:42257/\", waiting until \"load\"\n"
+    }
+  ],
+  "method": "Real production adapter over loopback HTTP to delayed model test double; production 25-second timeout unchanged; no new live model inference.",
+  "vm_exit_code": 0
+}

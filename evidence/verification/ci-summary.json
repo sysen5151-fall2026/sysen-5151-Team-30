@@ -1,0 +1,131 @@
+{
+  "started_at_utc": "2026-12-16T23:41:02.787353+00:00",
+  "execution_context": "local",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
+  "timezone_for_tests": "America/New_York",
+  "steps": [
+    {
+      "name": "JavaScript syntax: Study Flow/js/planning.js",
+      "command": [
+        "node",
+        "--check",
+        "Study Flow/js/planning.js"
+      ],
+      "returncode": 0,
+      "duration_seconds": 0.0224
+    },
+    {
+      "name": "JavaScript syntax: Study Flow/js/storage.js",
+      "command": [
+        "node",
+        "--check",
+        "Study Flow/js/storage.js"
+      ],
+      "returncode": 0,
+      "duration_seconds": 0.0202
+    },
+    {
+      "name": "JavaScript syntax: Study Flow/js/app.js",
+      "command": [
+        "node",
+        "--check",
+        "Study Flow/js/app.js"
+      ],
+      "returncode": 0,
+      "duration_seconds": 0.0188
+    },
+    {
+      "name": "JavaScript syntax: tests/js_cases.cjs",
+      "command": [
+        "node",
+        "--check",
+        "tests/js_cases.cjs"
+      ],
+      "returncode": 0,
+      "duration_seconds": 0.0197
+    },
+    {
+      "name": "Native model / code / test / contract references",
+      "command": [
+        "/usr/local/bin/python3",
+        "scripts/check_traceability.py"
+      ],
+      "returncode": 0,
+      "duration_seconds": 0.2903
+    },
+    {
+      "name": "Requirement-named unittest suite",
+      "command": [
+        "/usr/local/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "returncode": 0,
+      "duration_seconds": 1.0237
+    },
+    {
+      "name": "Portable HTML assembly",
+      "command": [
+        "/usr/local/bin/python3",
+        "scripts/build_standalone.py"
+      ],
+      "returncode": 0,
+      "duration_seconds": 0.0244
+    }
+  ],
+  "limits": "Local evidence is not a remote CI pass. No rendered browser or complete acceptance testing.",
+  "node": "v22.23.5",
+  "files_sha256": {
+    ".github/workflows/verify.yml": "d3b41ebc0812bdb7cf225e3dd186e568cf1d7902ea10f261760fa8183a60b6b5",
+    "README.md": "29388d0405f7edf6b20544bdddb7a53a2293b8eaadbeb4065a2bba248af53fa8",
+    "Study Flow/js/app.js": "632ad7ec800e8996c015e3ab4638df4b112ece942b04a3079cb3ef3c2102bd4f",
+    "Study Flow/js/planning.js": "d3e2fc3aee321e28a745f17a6ff3b3a675baf0f7c424fee6cc1570a0b7554d0b",
+    "Study Flow/js/storage.js": "9ff903ed147be38972d564264b323482e3faf4a8c7503d59692b5be88751dfb0",
+    "Study Flow/studyflow_demo.html": "5aaa143c12f185ef889bea4a4b9c116ea66316d6f40bb863a381d972fdd5df2b",
+    "contracts/api-v1.yaml": "f03ce240d3a0da8cffbfebdcf81edcac3a84683e07d28dea0b999761f5a5f73b",
+    "docs/browser-evidence/01-plan-before.png": "775cb485abb59aab31b59bdbe98f4d6f3763c3ba6378704e11731f11d1df1760",
+    "docs/browser-evidence/02-plan-workload120.png": "32717c58d6883eca14a13886bec1c9b608bc67fa298d13ccc04eb39c0e64e4cf",
+    "docs/browser-evidence/02-plan-workload120.txt": "8072f25a621e5b0d089fea936f49210084ab3ca85be5a38c11b42daf3f1ad58d",
+    "docs/browser-evidence/03-plan-added-capacity.png": "dd9e124c5791411cdc2420a9a4e8f30e692cd5ff764f6783f2c420e089f873b4",
+    "docs/browser-evidence/03-plan-added-capacity.txt": "2273e7bfd846e363185ad844b1f160803e5e013d74c4a0b9b63b5490255c138e",
+    "docs/browser-evidence/04-task-after-reload.png": "6dd4b36cb5efc0ae51d0690579378e5635fbc4607150f9cac99086434900323a",
+    "docs/browser-evidence/04-task-after-reload.txt": "b418e7cf166e2aa1bb3200cc270837d420b900040314ed528dc28740353edf5b",
+    "docs/browser-evidence/05-maya-profile.png": "31dd0b415f94f4698509251a3e224a59432d8e0c23a1fe2a14926713a39f6e81",
+    "docs/browser-evidence/05-maya-profile.txt": "2893f698fc495e13285081f00ae619c44c0f8dffd27fce4ce9dfb380bf1cfc11",
+    "docs/browser-evidence/06-capacity-restored.png": "1d74946455b4e6482ba69ff1384aca58a279cec9b6e28a5a8ac16aaac8fffb80",
+    "docs/browser-evidence/06-capacity-restored.txt": "844ae7cf74e0a3eb806482f95da8374fc0fe0575fb5affdc9fe34eb56ec7d95b",
+    "docs/browser-evidence/07-invalid-window.png": "749ec04d34a16654ea07304dfb5871cb597ac6d2b2ec9248dc70b32c2371591e",
+    "docs/browser-evidence/07-invalid-window.txt": "6b87ac3afefa7e0e8816e5a5e13fbd491a1f4fb821c428c8636952f5dd3c55bf",
+    "docs/browser-evidence/08-after-close-reopen.png": "815b1119bc92b7b30fdb7314a136d6dc5f7475c02e51327722d41b8ea67eed01",
+    "docs/browser-evidence/08-after-close-reopen.txt": "41102d6c90c43d53802a957b6129e9bec40c9b52ae4f239ae734343389804f27",
+    "docs/browser-evidence/09-calendar.png": "b7bb0cb8d53e11b78cd104d3116ab4559924085339109acdd978bca31d8a0be9",
+    "docs/browser-evidence/10-system-design.png": "e09badf534e5eb903f33a8f3fc7c10f68ca847a1a41cf17cc9f319586f630406",
+    "docs/browser-evidence/10-system-design.txt": "eb41c96f7945db237797d42f17c3fd627e8d27bf8677ce4301f854f33c90efb7",
+    "docs/browser-evidence/11-final-agenda.png": "a128c437c8889a3cd5ef7924fc3318a7a7fb51508b89a25cf171e8698f20dac4",
+    "docs/browser-evidence/11-final-agenda.txt": "6b2b330df2e08325a3d51009f4fb8c7abb14bafbc8996fc6c3e49024885c51f2",
+    "docs/browser-evidence/14-\u771f\u5b9e\u6d4f\u89c8\u5668\u68c0\u67e5.md": "5df5f3bb38a428df5085690e7ab5be7c30edacbc061dc48f0f06f9acd938f2a0",
+    "docs/browser-evidence/browser-smoke.json": "de0cc5f3d472bf7226313a020639a3fc812e3279aa93ba46c5befe868d5f716b",
+    "docs/browser-smoke.md": "690a2c53daeb3fa5e0df6d1355e4e17f8d33205571cf94e11dc26980da6097cc",
+    "docs/delivery-checklist.md": "42c61b0ee8fe172ee521a060f60315e480c839cd965f0ba9ca460ab60cafe28f",
+    "docs/recording-guide-E.md": "76bf8e4649de30a2d9a078fc9752dd805de0cb424704f2ca99a64127c9add943",
+    "docs/route-table.md": "e86222c3adc053d304fb8cd382e6b82f5c28dfad5e4203bf1a8b2720712534d4",
+    "docs/test-requirement-map.json": "89a9aa3da9ab426a99ca252d286f40a1b094d03dbd2d0e0c4540c03d290344e5",
+    "docs/test-requirement-map.md": "73b5fa0ab9ad9fd88ff27923b014ac31d17411062ac360006ad4fec1b090478a",
+    "docs/traceability.json": "cf7857aed4ed2bbc0879c99a751b3afcd2f91a020b9f8f60dc902e2c056ea27c",
+    "docs/traceability.md": "35570061b2a6d068ca45a99e2299972c94b653a52e39a298a2c254a96542d6e8",
+    "docs/verification.md": "accc083acd29327701e93ca22d52a65a1a12f713e1b87a60f351b3426bbb6287",
+    "model/StudyFlow-baseline.xml": "66c2b7d5b1fdb8a8079c49c85d1b4907dcdaeefcb87886949d3761af7aafb751",
+    "scripts/build_standalone.py": "1aad12453bfd808db4a282958d7ba545de6fcc4a09077a2bdfaff680a0b13b2d",
+    "scripts/check_traceability.py": "c023da100086fb22aba7b22a4a554f112c8b38a9b611260646839bd42f63ede3",
+    "scripts/verify.py": "fc3bf13952f2e36865595746245cf326e92ce4905258e59bd67036ab6a3e42f0",
+    "tests/js_cases.cjs": "7564255f26f7aa364a5b266cdc41eefeb611533f39c67c356c397a44495013bd",
+    "tests/test_functional_requirements.py": "05989a8a252220a4617b7ce5339388cd58be86bbf52ae13fbaeddc41bf461792"
+  },
+  "status": "passed",
+  "finished_at_utc": "2026-12-16T23:41:04.223379+00:00"
+}

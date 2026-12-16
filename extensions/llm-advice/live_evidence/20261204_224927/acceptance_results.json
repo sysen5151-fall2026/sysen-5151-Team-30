@@ -1,0 +1,137 @@
+{
+  "run_at": "2026-12-04T22:49:27.474961+08:00",
+  "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "model_requested": "qwen2.5:1.5b-instruct",
+  "files": {
+    "server.py": "347ffc36329bb734486672585551f87ef637559bb1950a74936177532a466951",
+    "Study Flow/studyflow_demo.html": "9e12ca2600f7451b80617dd7fb4070d8b88fa81c666817032e42c4b6b2f15f82",
+    "tests/live_acceptance.py": "11254c2aca26467bea18e90e91ac76a361afbce2de923b5b43d2ad896aa6f5b6"
+  },
+  "checks": [
+    {
+      "id": "LIVE-ENV",
+      "status": "PASS",
+      "model_available": true,
+      "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "expected_digest_prefix": "65ec06548149",
+      "published_pin_matches": true
+    },
+    {
+      "id": "LIVE-01",
+      "status": "PASS",
+      "http": 200,
+      "response": {
+        "status": "accepted",
+        "source": "local_model_selection",
+        "advice": {
+          "action": "follow_session",
+          "session_id": 1,
+          "end": "2026-12-05T20:30:00.000Z"
+        },
+        "message": "Start with the earliest scheduled session (session 1). Keep its scheduled end time."
+      },
+      "elapsed_seconds": 2.574,
+      "input": {
+        "sessions": [
+          {
+            "id": 1,
+            "start": "2026-12-05T19:00:00.000Z",
+            "end": "2026-12-05T20:30:00.000Z",
+            "minutes": 90
+          }
+        ],
+        "shortfall_minutes": 0
+      }
+    },
+    {
+      "id": "BROWSER-01",
+      "status": "PASS",
+      "http": 200,
+      "url": "http://127.0.0.1:59838",
+      "profile": "fresh isolated context"
+    },
+    {
+      "id": "BROWSER-02",
+      "status": "PASS",
+      "date": "2026-12-05",
+      "workload_minutes": 150,
+      "availability": "14:00–16:30"
+    },
+    {
+      "id": "BROWSER-03",
+      "status": "PASS",
+      "blocks": [
+        "2:00 PM–3:30 PM\nQA Project Report · 90m",
+        "3:30 PM–4:30 PM\nQA Exam Review · 60m"
+      ],
+      "alert": "✓\nYour plan is feasible\nAll remaining work fits inside your entered availability before each deadline."
+    },
+    {
+      "id": "BROWSER-LIVE",
+      "status": "PASS",
+      "http": 200,
+      "response": {
+        "status": "accepted",
+        "source": "local_model_selection",
+        "advice": {
+          "action": "follow_session",
+          "session_id": 1,
+          "end": "2026-12-05T07:30:00.000Z"
+        },
+        "message": "Start with the earliest scheduled session (session 1). Keep its scheduled end time."
+      },
+      "visible_message": "Start with the earliest scheduled session (session 1). Keep its scheduled end time.",
+      "plan_and_storage_unchanged": true
+    },
+    {
+      "id": "BROWSER-04",
+      "status": "PASS",
+      "allocated": 150,
+      "blocks": [
+        "2:00 PM–3:30 PM\nQA Project Report · 90m",
+        "3:30 PM–4:30 PM\nQA Project Report · 60m"
+      ],
+      "alert": "⚠\nCapacity shortfall: 60 unscheduled minutes\nStudyFlow did not overbook your available time. Adjust a deadline, workload, or availability.\nQA Exam Review\n60 min short"
+    },
+    {
+      "id": "BROWSER-05",
+      "status": "PASS",
+      "all_storage_fields_equal": true,
+      "visible_plan_equal": true
+    }
+  ],
+  "notes": [
+    "Fresh browser context on the execution machine; not proof of a separate physical machine.",
+    "Live model requests use the actual Ollama adapter, never a test double.",
+    "Results apply only to the hashed candidate."
+  ],
+  "ollama_version": {
+    "version": "0.40.20"
+  },
+  "model_info": {
+    "name": "qwen2.5:1.5b-instruct",
+    "model": "qwen2.5:1.5b-instruct",
+    "modified_at": "2026-12-04T22:49:25.946148869+08:00",
+    "size": 986061892,
+    "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "1.5B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 32768,
+      "embedding_length": 1536,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  "browser_version": "158.0.8127.108"
+}

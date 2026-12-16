@@ -1,0 +1,6 @@
+VM-01 PASS {"scheduled":150,"shortfall":0}
+VM-TIMEOUT PASS {"path":"/api/advice","http_status":503,"elapsed_s":25.087441323,"message":"Advice unavailable or rejected. Your study plan is unchanged."}
+VM-CONTAIN PASS {"plan_unchanged":true,"storage_unchanged":true}
+VM-REPLAN PASS {"scheduled":150,"shortfall":60}
+VM-RESTORE PASS {"plan_equal":true,"storage_equal":true}
+VM-RECOVERY PASS {"path":"/api/advice","http_status":200,"elapsed_s":0.011519051999999646,"message":"Review availability or workload: 60 minutes remain unscheduled.","model_response":"deterministic HTTP test double"}

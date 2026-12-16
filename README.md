@@ -1,332 +1,120 @@
-
 # StudyFlow
 
-**Cornell University — SYSEN 5151: Foundations of Systems Engineering**  
-**Project Team 30**
+**Cornell University — SYSEN 5151: Foundations of Systems Engineering · Project Team 30 · Fall 2026**
 
-StudyFlow is a student study-planning system that converts academic tasks, deadlines, workload estimates, and available study time into a prioritized and feasible study plan.
-
----
-
-## 1. Project Overview
-
-College students often manage assignments, exams, projects, and other commitments across multiple courses. A simple deadline list may show **what is due**, but it does not necessarily tell a student:
-
-- What should I work on next?
-- Can I realistically finish everything before the deadlines?
-- How should I divide large tasks into manageable study sessions?
-- What happens when my schedule or workload changes?
-- Am I running out of available study time?
-
-StudyFlow addresses these problems by combining task information and student availability to generate an explainable study plan.
+StudyFlow is a study-planning system for college students. It turns academic tasks, deadlines, workload estimates and available study time into a prioritized, feasible study plan, and tells the student how many minutes do not fit.
 
 ---
 
-## 2. System of Interest
+## 1. Quick start (no installation)
 
-The **System of Interest (SoI)** is the StudyFlow study-planning system.
-
-### Inputs
-
-StudyFlow currently uses student-provided information including:
-
-- Academic tasks
-- Task deadlines
-- Estimated workload
-- Completed workload
-- Task completion status
-- Available study time
-
-### Outputs
-
-StudyFlow produces:
-
-- A prioritized next-task recommendation
-- A rationale for the recommendation
-- Study sessions scheduled within available time
-- Updated plans when inputs change
-- Workload-shortfall warnings when available time is insufficient
-
-The current MVP uses **manual student input**. External LMS, calendar, and LLM integrations are outside the current core MVP scope.
-
----
-
-## 3. Primary Operational Flow
-
-The primary StudyFlow workflow is:
-
-```text
-Student enters tasks and deadlines
-            ↓
-Student enters available study time
-            ↓
-StudyFlow evaluates workload and urgency
-            ↓
-StudyFlow prioritizes academic tasks
-            ↓
-StudyFlow generates feasible study sessions
-            ↓
-Student reviews the next task and study plan
-            ↓
-Changes to inputs trigger replanning
-```
-
-This workflow is the basis for the current walking-skeleton demonstration.
-
----
-
-## 4. Key MVP Capabilities
-
-The current StudyFlow model defines the following stakeholder requirements:
-
-| ID | Capability |
-|---|---|
-| SR-01 | Prioritize the next task |
-| SR-02 | Generate a feasible study plan |
-| SR-03 | Update the study plan after changes |
-| SR-04 | Report workload shortfalls |
-| SR-05 | Support easy initial plan creation |
-| SR-06 | Preserve saved student data |
-| SR-07 | Protect student data |
-| SR-08 | Provide testable and explainable planning rules |
-| SR-09 | Maintain model-to-product traceability |
-| SR-10 | Support modular and independently testable components |
-
-The complete needs, requirements, MOEs, acceptance criteria, and proposed verification methods are documented in [`Study Flow/SPEC.md`](Study%20Flow/SPEC.md).
-
----
-
-## 5. Stakeholders
-
-The stakeholder analysis identified two primary stakeholders for detailed needs and requirements development:
-
-### Students
-
-Students are the primary end users of StudyFlow. Their needs focus on:
-
-- Understanding what to work on next
-- Creating feasible study plans
-- Adapting plans when circumstances change
-- Identifying workload shortfalls
-- Minimizing planning effort
-- Preserving and protecting their information
-
-### Development Team
-
-The development team is responsible for implementing and maintaining StudyFlow. Its needs focus on:
-
-- Testable and explainable planning behavior
-- Requirements traceability
-- Modular system components
-- Reproducible behavior
-
-Additional stakeholders considered in the project include university IT/data security, university administration, academic advisors, teaching assistants, employers/recruiters, and external LMS/calendar providers.
-
----
-
-## 6. Model-to-Product Linkage
-
-StudyFlow is developed using a traceable systems-engineering workflow:
-
-```text
-Stakeholder Analysis
-        ↓
-Stakeholder Need
-        ↓
-Stakeholder Requirement
-        ↓
-Acceptance Criterion
-        ↓
-Product Specification
-        ↓
-Walking Skeleton
-        ↓
-Implementation / Verification
-```
-
-For example:
-
-```text
-N-01 — Students need to identify what task to work on next
-        ↓
-SR-01 — StudyFlow shall present a prioritized next task
-        ↓
-AC-01 — Fixed scenarios verify the expected task and rationale
-        ↓
-SPEC.md
-        ↓
-Next-task behavior in the StudyFlow demo
-```
-
-The current Innoslate model contains the stakeholder needs, stakeholder requirements, hierarchy, and need-to-requirement traceability.
-
----
-
-## 7. Repository Structure
-
-```text
-sysen-5151-Team-30/
-│
-├── README.md
-│
-└── Study Flow/
-    │
-    ├── SPEC.md
-    │   └── Needs, requirements, MOEs, acceptance criteria,
-    │       data contracts, and verification planning
-    │
-    ├── studyflow_demo.html
-    │   └── Interactive StudyFlow walking-skeleton demo
-    │
-    └── Innoslate log/
-        ├── SysEn 5151 Project Team 30-Sep 18.xml
-        └── SysEn 5151 Project Team 30-Oct 5.xml
-            └── Innoslate MBSE model exports
-```
-
-Historical Innoslate exports are retained to document the evolution of the MBSE model.
-
----
-
-## 8. Running the Current Demo
-
-The current walking skeleton is implemented as a standalone HTML application.
-
-### Option 1 — Open directly
-
-Navigate to:
-
-```text
-Study Flow/studyflow_demo.html
-```
-
-and open the file in a modern web browser such as Google Chrome.
-
-### Option 2 — From macOS Terminal
-
-After cloning the repository:
+The final product is a single HTML file. No build step, server, account or API key is needed.
 
 ```bash
 git clone https://github.com/Yulinjiang599/sysen-5151-Team-30.git
 cd sysen-5151-Team-30
-open "Study Flow/studyflow_demo.html"
+open "Study Flow/StudyFlow-Final.html"        # macOS; or double-click the file in any desktop browser
 ```
 
-No build step is required for the current HTML demonstration.
+Tested in current Google Chrome. Data is saved in the browser's local storage only.
 
-The demo includes task management, student availability, task prioritization, study-plan generation, replanning, workload-shortfall reporting, and a requirements-coverage view.
+> **Important — fixed demo clock.** The final build uses a fixed rehearsal clock, **Mon Nov 30 2026, 7:00 AM ET**, so that the demo is reproducible. The planner looks one week ahead, so the planning window is **Nov 30 – Dec 6, 2026**. When you add your own tasks, use deadlines inside that window; tasks due later are shown as *not scheduled in this window* rather than as missed deadlines.
 
----
+### Suggested walkthrough (about 3 minutes)
 
-## 9. Specification
-
-The product specification is located at:
-
-[`Study Flow/SPEC.md`](Study%20Flow/SPEC.md)
-
-The specification documents:
-
-- N-01 through N-10 stakeholder needs
-- SR-01 through SR-10 stakeholder requirements
-- Measures of Effectiveness (MOEs)
-- Proposed Measures of Success (MOSs)
-- Acceptance criteria
-- Data contract
-- Planning and output contract
-- Verification approach
-- Model-to-product traceability
-
-The specification is intended to connect the MBSE model to implementation and verification.
+1. Skip or follow the built-in **Demo tour**. The seeded *Member* workspace already contains tasks, weekly study windows and dated commitments.
+2. **Tasks** — add a task (name, deadline, workload in minutes). Saving recalculates the plan immediately.
+3. **Capacity** — study windows repeat weekly; fixed commitments are dated events subtracted from those windows. Add a 30-minute meeting on Monday morning and watch the affected session move.
+4. **Study plan** — sessions of at most 90 minutes, placed before each deadline, never overlapping, never outside available time. Unscheduled minutes are reported per task.
+5. **What-if** — preview "+30 / +60 min per day" or a different deadline on a copy of the data; nothing changes until **Apply**, and the last change can be undone.
+6. **Command center** — the prioritized next task with its deadline, remaining work and rule-based rationale.
 
 ---
 
-## 10. MBSE Model
+## 2. What the product does
 
-StudyFlow is modeled in **Innoslate**.
+| Capability | How it works | Stakeholder requirement |
+|---|---|---|
+| Next-task recommendation | Score = 0.62 × deadline urgency + 0.38 × workload pressure; ties broken by earlier deadline, then more remaining work, then a fixed ID | SR-01 |
+| Feasible study plan | Greedy, deterministic allocation in priority order into the earliest free time before each deadline, blocks ≤ 90 min, 7-day horizon; overlapping windows are merged | SR-02 |
+| Replanning | Every saved change to a task, deadline, workload, completion or availability rebuilds the whole week | SR-03 |
+| Shortfall reporting | Work that does not fit is reported in minutes per task; overdue tasks are flagged and not scheduled | SR-04 |
+| Guided first use | Seeded workspace and demo tour | SR-05 |
+| Saved data | Browser local storage, JSON export/import, undo of the last change | SR-06 |
+| Data separation | Local workspaces (not login accounts); nothing is sent to a server | SR-07 |
+| Explainable, repeatable rules | Same inputs + same clock → same plan and rationale | SR-08 |
 
-The model includes:
+**Scope.** The MVP uses manual student input. LMS import, external calendar sync and an LLM assistant appear in the system context model as future external interfaces; the final build does not depend on them (requirement 2.3.4). An optional local-LLM advisory prototype is kept separately in [`extensions/llm-advice`](extensions/llm-advice/README.md).
 
-- System context and boundary
-- Operational concept
-- Use cases
-- Action / activity behavior
-- Sequence behavior
-- Stakeholder needs
-- Stakeholder requirements
-- Need-to-requirement traceability
-- Requirement hierarchy and spider views
+**Known limitations** (also recorded as model–build divergences): no separate *Review / Confirm plan* step — saving inputs replans directly (UC.3.11, 1.4.6); the allocation function ranks tasks internally instead of receiving the Prioritized Task Set (CR-6); no breaks or load balancing; commitments are single dated events; workspaces are local, not authenticated users (2.1.3 / CR-17); no study with real students has been run yet (SR-05 / AC-05).
 
-Model exports are stored in:
+---
+
+## 3. Repository structure
 
 ```text
-Study Flow/Innoslate log/
+sysen-5151-Team-30/
+├── README.md
+├── Study Flow/
+│   ├── StudyFlow-Final.html        ← FINAL PRODUCT (single file, shown at the final demo)
+│   ├── studyflow_modular.html      ← modular build 3.0-fixed (loads js/), used by the automated tests
+│   ├── js/                         ← planning.js · storage.js · app.js
+│   ├── SPEC.md                     ← needs, requirements, MOEs/MOS, acceptance criteria, contracts, traceability
+│   ├── Innoslate log/              ← dated Innoslate XML exports (Sep 18, Oct 5, Dec 16 final)
+│   └── archive/                    ← earlier walking skeleton (v2)
+├── tests/ · scripts/ · contracts/  ← requirement-named tests, verification runner, local operation contract
+├── docs/                           ← traceability, test→requirement map, routes, browser smoke evidence
+├── model/                          ← Innoslate baseline used by the traceability checker
+├── evidence/verification/          ← recorded output of the verification run
+├── .github/workflows/verify.yml    ← CI: runs scripts/verify.py on every push
+├── measurements/uc3/               ← Chapter 10 UC.3 measurements (Playwright script, raw runs, figures)
+└── extensions/llm-advice/          ← optional local-LLM advice prototype with live acceptance evidence
 ```
 
-The dated XML files preserve milestone snapshots of the model.
+---
+
+## 4. Automated verification
+
+Requires **Node.js 22+** and **Python 3.12+**; no third-party packages.
+
+```bash
+python3 scripts/verify.py
+```
+
+This checks JavaScript syntax, model / code / test / contract references against the Innoslate baseline, runs the **31 requirement-named tests** (Python unittest driving the real JavaScript through Node) and assembles a portable standalone HTML into `build/`. Results are written to `evidence/ci-summary.json` and `evidence/verification.log`; the same command runs in GitHub Actions.
+
+- Test → requirement mapping: [docs/test-requirement-map.md](docs/test-requirement-map.md)
+- Function → module → requirement → test trace for F.1.5: [docs/traceability.md](docs/traceability.md)
+- Verification scope and open items: [docs/verification.md](docs/verification.md), [docs/delivery-checklist.md](docs/delivery-checklist.md)
+
+> **Scope of the evidence.** The automated tests exercise the modular build 3.0-fixed (`studyflow_modular.html` + `js/`). The final single-file build (`StudyFlow-Final.html`) shares the same planning rules and was verified by demonstration at the final demo; the automated suite has not been re-run against it.
+
+### Chapter 10 measurements
+
+[`measurements/uc3`](measurements/uc3/README.md) contains the Playwright script, the exact demo revision measured (3.0), 60 recorded runs (30 paired input sets) for the two UC.3 scenarios, the participant-boundary pass, and the scripts for Figure 10-5 and the Q2 sensitivity analysis. In all runs there were zero overlapping sessions, zero sessions outside availability and zero sessions after a deadline. SHA-256 hashes for every file are listed in that README.
 
 ---
 
-## 11. Current Project Status
+## 5. Model-to-product linkage
 
-As of Milestone Check 1, the project has established:
-
-- System of Interest and project scope
-- System context and operational behavior
-- Stakeholder analysis
-- Stakeholder needs baseline
-- Stakeholder requirements baseline
-- Need-to-requirement traceability
-- Product specification
-- Interactive walking-skeleton artifact
-
-Current development priorities include:
-
-- Verifying acceptance criteria against the implementation
-- Expanding automated acceptance tests
-- Strengthening model-to-code traceability
-- Documenting component interfaces
-- Continuing functional and physical architecture development
-
----
-
-## 12. Milestone 1 Trace Example
-
-The primary trace used for Milestone 1 demonstration is:
+StudyFlow is modeled in **Innoslate** (exports in `Study Flow/Innoslate log/`; the live project is shared with the course staff). The model covers system context, OpsCon, use cases (UC.1–UC.10), action and sequence diagrams, stakeholder needs N-01–N-10, stakeholder requirements SR-01–SR-10, system requirements 1.0–2.3.4, the functional hierarchy F.1.1–F.1.6 (F.1.5 decomposed to F.1.5.1–F.1.5.5), the physical architecture C.2.1–C.2.6, architecture alternatives ALT-A / ALT-B, component requirements CR-1–CR-18, verification test cases VT-*, measures MOP-01–MOP-03 and risks R-01–R-04.
 
 ```text
-N-01
-Students need to see which task to work on next
-        ↓
-SR-01
-StudyFlow shall present a prioritized next task
-        ↓
-StudyFlow planning / prioritization behavior
-        ↓
-AC-01
-Priority scenarios verify the expected task and rationale
-        ↓
-studyflow_demo.html
+N-01  Students need to see which task to work on next
+  ↓
+SR-01 Prioritize next task
+  ↓
+1.4.4 Calculate Task Priorities  →  F.1.4  →  C.2.4 Task Priority Subsystem
+  ↓
+VT-1.4.4 / AC-01  ←  tests: test_SR_01_priority_fixed_scenarios
+  ↓
+Next-task card in StudyFlow-Final.html (getRanked / scoreTask)
 ```
 
-This trace demonstrates the connection between the stakeholder model, product specification, and walking skeleton.
+Each first-level function F.1.1–F.1.6 is performed by one subsystem C.2.1–C.2.6. The full specification and trace tables are in [Study Flow/SPEC.md](Study%20Flow/SPEC.md).
 
 ---
 
-## 13. Team Members
+## 6. Team
 
-**SYSEN 5151 Project Team 30**
-
-- Ming Gong
-- Sean Hang
-- Xinrui Hu
-- Yifei Hua
-- Julian Jiang
-- Yilin Zhao
-
----
-
-## 14. Course
-
-**Cornell University**  
-**SYSEN 5151 — Foundations of Systems Engineering**  
-Fall 2026
+Ming Gong · Sean Hang · Xinrui Hu · Yifei Hua · Julian Jiang · Yilin Zhao

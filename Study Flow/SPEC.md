@@ -1,13 +1,13 @@
 # StudyFlow — SPEC.md
 
 - Team: SYSEN 5151 Project Team 30
-- Version: 0.1 (draft for team review)
-- Prepared: 2026-10-05
-- Status: Source-aligned specification draft; implementation and test execution not verified.
+- Version: 1.0 (final submission)
+- Prepared: 2026-10-05 (v0.1); updated 2026-12-16 (v1.0)
+- Status: Final. Sections 2–5 keep the source baseline and the proposed contracts as written in v0.1; Sections 1, 2 (verification evidence lines), 6, 7 and 9 record the implemented product and the evidence actually collected.
 - Language: English, consistent with the team report.
 - Repository: [sysen-5151-Team-30](https://github.com/Yulinjiang599/sysen-5151-Team-30).
-- Reviewed branch / commit: `main` / `26d5b899f8451a9c74e571b0bd25a4d7de76987e` (read-only inventory and README review, 2026-10-05).
-- Approval: TBD — record reviewer, date, and approved version before acceptance.
+- Branch: `main`. Final product: `Study Flow/StudyFlow-Final.html`. Automated tests: modular build `Study Flow/studyflow_modular.html` + `Study Flow/js/`.
+- Approval: [team to record reviewer and date].
 
 ## 1. Purpose, source, and scope
 
@@ -17,7 +17,7 @@ Source: [SYSEN 5151 Team Product Description](https://docs.google.com/document/d
 
 In scope: manual task/availability entry, next-task recommendations, feasible sessions, replanning, shortfall reporting, initial-plan usability, saved-data restoration, privacy, reproducible rules, traceability, and independently testable components.
 
-Repository evidence at the reviewed commit: `README.md` identifies the course and team but lists the project as TBD; `Study Flow/SysEn 5151 Project Team 30-09_18_2026.xml` is a model export artifact. No application source, test files, build configuration, or CI workflow appears in the complete repository inventory. The XML content was not reviewed and its filename does not establish alignment with the current N-01–N-10 baseline. This specification is a development handoff and model-to-specification linkage; runnable product linkage remains pending. Planned repository location: `/SPEC.md` at the repository root; this local file has not been uploaded.
+Repository contents (v1.0): the final single-file product `Study Flow/StudyFlow-Final.html` (fixed rehearsal clock Mon 2026-11-30 07:00 ET, 7-day planning window); the modular build 3.0-fixed (`Study Flow/studyflow_modular.html`, `Study Flow/js/planning.js`, `storage.js`, `app.js`) with 31 requirement-named tests run by `python3 scripts/verify.py` and GitHub Actions; Chapter 10 measurements in `measurements/uc3/`; dated Innoslate exports in `Study Flow/Innoslate log/`; and an optional local-LLM advisory prototype in `extensions/llm-advice/`, which is outside the MVP and not part of the final product.
 
 Outside the current MVP: LMS/calendar integration, LLM/AI assistance, and smart reminders. The core demonstration must not depend on these services. A mock may represent a not-yet-implemented component, but the demonstration must identify it explicitly.
 
@@ -41,7 +41,7 @@ Students own N-01–N-07; the Development Team owns N-08–N-10. The same numeri
 
 **Method and evidence:** Fixed-fixture tests, demonstration, and timed student pilot; retain choices, times, explanations, and ratings.
 
-**Proposed test identifier:** `accept_SR_01`. Implementation/test path: TBD. Execution status: Not run.
+**Verification evidence (v1.0):** Automated: `test_SR_01_priority_fixed_scenarios` (12 ranking cases) — pass on modular build 3.0-fixed. Displayed rationale text is not asserted. Final build: shown by demonstration.
 
 ### SR-02 — N-02
 
@@ -57,7 +57,7 @@ Students own N-01–N-07; the Development Team owns N-08–N-10. The same numeri
 
 **Method and evidence:** Constraint tests and student plan review; retain inputs, generated blocks, and independent constraint calculations.
 
-**Proposed test identifier:** `accept_SR_02`. Implementation/test path: TBD. Execution status: Not run.
+**Verification evidence (v1.0):** Automated: `test_SR_02_twelve_feasible_scenarios`, `test_SR_02_deadline_capacity_and_no_overlap`, CR-1–CR-5 tests — pass on modular build. Chapter 10 (`measurements/uc3`, build 3.0): 60 runs, zero overlapping, out-of-availability or late sessions.
 
 ### SR-03 — N-03
 
@@ -73,7 +73,7 @@ Students own N-01–N-07; the Development Team owns N-08–N-10. The same numeri
 
 **Method and evidence:** Saved-change tests and before/after demonstration; retain timestamps, inputs, and plans.
 
-**Proposed test identifier:** `accept_SR_03`. Implementation/test path: TBD. Execution status: Not run.
+**Verification evidence (v1.0):** Automated: `test_SR_03_UI_*` for creation, deadline, workload, completion and availability changes, plus failed-save rollback — pass on modular build (event harness, not native browser timing). Chapter 10: processing time far below 5 s on one machine.
 
 ### SR-04 — N-04
 
@@ -89,7 +89,7 @@ Students own N-01–N-07; the Development Team owns N-08–N-10. The same numeri
 
 **Method and evidence:** Shortfall calculation tests and student demonstration; retain unscheduled-minute calculations and messages.
 
-**Proposed test identifier:** `accept_SR_04`. Implementation/test path: TBD. Execution status: Not run.
+**Verification evidence (v1.0):** Automated: `test_SR_04_three_shortfall_scenarios`, `test_SR_04_overdue_and_empty_availability` — pass on modular build.
 
 ### SR-05 — N-05
 
@@ -105,7 +105,7 @@ Students own N-01–N-07; the Development Team owns N-08–N-10. The same numeri
 
 **Method and evidence:** Observed usability pilot; retain times, assistance requests, and resulting plans.
 
-**Proposed test identifier:** `accept_SR_05`. Implementation/test path: TBD. Execution status: Not run.
+**Verification evidence (v1.0):** Not run. The first-use pilot with 10 students (AC-05) has not been conducted; Chapter 10 measured system processing only, not human entry time.
 
 ### SR-06 — N-06
 
@@ -121,7 +121,7 @@ Students own N-01–N-07; the Development Team owns N-08–N-10. The same numeri
 
 **Method and evidence:** Close/reopen persistence tests; retain pre/post records and comparison results.
 
-**Proposed test identifier:** `accept_SR_06`. Implementation/test path: TBD. Execution status: Not run.
+**Verification evidence (v1.0):** Automated: `test_SR_06_storage_roundtrip_and_write_failure`, `test_SR_06_UI_reopen_and_invalid_saved_profile` — pass on modular build. Final build adds JSON export/import and undo.
 
 ### SR-07 — N-07
 
@@ -137,7 +137,7 @@ Students own N-01–N-07; the Development Team owns N-08–N-10. The same numeri
 
 **Method and evidence:** Access-control tests and privacy review; retain access matrix and disclosure results.
 
-**Proposed test identifier:** `accept_SR_07`. Implementation/test path: TBD. Execution status: Not run.
+**Verification evidence (v1.0):** Partial. `test_SR_07_UI_switch_keeps_profile_data_separate`, `test_CR_17_active_profile_separation` — pass. The product is a local single-user prototype with local workspaces; authenticated multi-user access is not implemented, so cross-user privacy (AC-07) is not established.
 
 ### SR-08 — N-08
 
@@ -153,7 +153,7 @@ Students own N-01–N-07; the Development Team owns N-08–N-10. The same numeri
 
 **Method and evidence:** Documentation inspection and repeated scenario execution; retain rule versions, fixtures, and outputs.
 
-**Proposed test identifier:** `accept_SR_08`. Implementation/test path: TBD. Execution status: Not run.
+**Verification evidence (v1.0):** Automated: `test_SR_08_CR_12_twelve_scenarios_three_runs` (12 scenarios × 3 runs, identical outputs) — pass on modular build. Full approved-rule/rationale coverage remains open.
 
 ### SR-09 — N-09
 
@@ -169,7 +169,7 @@ Students own N-01–N-07; the Development Team owns N-08–N-10. The same numeri
 
 **Method and evidence:** Traceability and scope inspection; retain matrix, SPEC.md version, approvals, and pending test status.
 
-**Proposed test identifier:** `accept_SR_09`. Implementation/test path: TBD. Execution status: Not run.
+**Verification evidence (v1.0):** Inspection: `scripts/check_traceability.py` checks model / code / test / contract references against `model/StudyFlow-baseline.xml`; see `docs/traceability.md`. Model–build divergences are listed in Section 7.
 
 ### SR-10 — N-10
 
@@ -185,7 +185,7 @@ Students own N-01–N-07; the Development Team owns N-08–N-10. The same numeri
 
 **Method and evidence:** Interface inspection and isolated regression tests; retain change record and before/after results.
 
-**Proposed test identifier:** `accept_SR_10`. Implementation/test path: TBD. Execution status: Not run.
+**Verification evidence (v1.0):** Partial. Planning, storage and UI are separate modules (`js/planning.js`, `storage.js`, `app.js`) and the planning tests run without the UI through Node. A controlled component-change regression has not been recorded.
 
 ## 3. Proposed data contract
 
@@ -198,7 +198,7 @@ These field names describe a logical interface; they do not prescribe a programm
 | Task.deadline | Timestamp with UTC offset | Yes | Use one recorded student time zone for display; compare absolute instants. |
 | Task.remaining_minutes | Integer minutes ≥ 0 | Yes | Work still to do, not original total; completed work is excluded. |
 | Task.status | pending / in_progress / completed | Yes | Completed implies remaining_minutes = 0. Reject inconsistent records. |
-| Task.priority | Team-defined ordered value | TBD | Only used if the approved sorting policy includes it; define scale and default before testing. |
+| Task.priority | Team-defined ordered value | No | Recorded and displayed (importance); not used in the v1.0 priority score, which uses deadline urgency and workload pressure only. |
 | Task.owner_id | Authenticated owner identifier | Yes under multi-user model | Obtained from trusted session context; never authorize from a client-supplied owner alone. |
 | Availability.interval_id | Stable string | Yes | Identifies an editable availability interval. |
 | Availability.start / end | Timestamps with offsets | Yes | start < end; intervals are half-open [start, end). |
@@ -332,24 +332,26 @@ Before acceptance:
 4. Run automated checks in CI when application code and test infrastructure are added to the repository. Record actual command, environment, commit, and test output.
 5. Run usability pilots and inspections separately; automation does not substitute for student validation.
 
-Test record fields: AC/test ID, source SR, fixture or procedure version, commit, environment, expected result, observed result, execution date, tester, and Pass / Fail / Not run / Blocked. Expected behavior blocked by an unapproved rule is Blocked, not Pass. Current document status: no implementation paths confirmed; no tests executed; no CI result available.
+Test record fields: AC/test ID, source SR, fixture or procedure version, commit, environment, expected result, observed result, execution date, tester, and Pass / Fail / Not run / Blocked. Expected behavior blocked by an unapproved rule is Blocked, not Pass. Status (v1.0): 31 requirement-named tests pass locally via `python3 scripts/verify.py`; the same command is configured in `.github/workflows/verify.yml`. See `docs/test-requirement-map.md` for the scope of each test.
 
 ## 7. Model-to-product linkage for Area 6
 
-| Model need | Requirement | Specification evidence | Code/test evidence | Current status |
-|---|---|---|---|---|
-| N-01 | SR-01 | Section 2 / AC-01; applicable contracts in Sections 3–4 | TBD: actual path/function/test and reviewed commit | Specification drafted; implementation unverified |
-| N-02 | SR-02 | Section 2 / AC-02; applicable contracts in Sections 3–4 | TBD: actual path/function/test and reviewed commit | Specification drafted; implementation unverified |
-| N-03 | SR-03 | Section 2 / AC-03; applicable contracts in Sections 3–4 | TBD: actual path/function/test and reviewed commit | Specification drafted; implementation unverified |
-| N-04 | SR-04 | Section 2 / AC-04; applicable contracts in Sections 3–4 | TBD: actual path/function/test and reviewed commit | Specification drafted; implementation unverified |
-| N-05 | SR-05 | Section 2 / AC-05; applicable contracts in Sections 3–4 | TBD: actual path/function/test and reviewed commit | Specification drafted; implementation unverified |
-| N-06 | SR-06 | Section 2 / AC-06; applicable contracts in Sections 3–4 | TBD: actual path/function/test and reviewed commit | Specification drafted; implementation unverified |
-| N-07 | SR-07 | Section 2 / AC-07; applicable contracts in Sections 3–4 | TBD: actual path/function/test and reviewed commit | Specification drafted; implementation unverified |
-| N-08 | SR-08 | Section 2 / AC-08; applicable contracts in Sections 3–4 | TBD: actual path/function/test and reviewed commit | Specification drafted; implementation unverified |
-| N-09 | SR-09 | Section 2 / AC-09; applicable contracts in Sections 3–4 | TBD: actual path/function/test and reviewed commit | Specification drafted; implementation unverified |
-| N-10 | SR-10 | Section 2 / AC-10; applicable contracts in Sections 3–4 | TBD: actual path/function/test and reviewed commit | Specification drafted; implementation unverified |
+| Need | SR | System req. / function / subsystem | Code (final build; modular file where noted) | Tests | Status |
+|---|---|---|---|---|---|
+| N-01 | SR-01 | 1.4.4 / F.1.4 / C.2.4 | `scoreTask`, `getRanked` | `test_SR_01_priority_fixed_scenarios` | Pass (modular build); demonstrated |
+| N-02 | SR-02 | 1.4.5 / F.1.5 / C.2.5 | `slots`, `makePlan`; `js/planning.js` F.1.5.1–F.1.5.5 | `test_SR_02_*, test_CR_01–05` | Pass; Ch10 60 runs, 0 violations |
+| N-03 | SR-03 | 1.4.6 / F.1.6 / C.2.6 | `persist`, `change`, `recalculate` | `test_SR_03_UI_* (5 change types)` | Pass (event harness) |
+| N-04 | SR-04 | 1.4.5–1.4.6 | `makePlan` shortfalls | `test_SR_04_*` | Pass |
+| N-05 | SR-05 | 2.1.1 / MOP-01 | Demo tour, seeded workspace | — | Not run (student pilot pending) |
+| N-06 | SR-06 | 2.3.2 | `persist`, `load`, export/import, undo | `test_SR_06_*` | Pass |
+| N-07 | SR-07 | 2.1.3 / CR-17 | Local workspaces | `test_SR_07_*, test_CR_17_*` | Partial (no authentication) |
+| N-08 | SR-08 | 2.1.4 / CR-12 | Deterministic rules, fixed clock | `test_SR_08_CR_12_*` | Pass; rule coverage open |
+| N-09 | SR-09 | 1.1.4 / VT-1.1.4 | `docs/traceability.md` | `scripts/check_traceability.py` | Pass (reference consistency) |
+| N-10 | SR-10 | 2.1.2 / CR-11 | `js/planning.js`, `storage.js`, `app.js` | `Node-driven planning tests` | Partial |
 
-The primary live chain should use N-01 → SR-01 → the actual modeled use case/function → AC-01 → implementing code → displayed next task. The model function ID, code path, and reviewed commit are pending and must not be invented.
+Primary chain: N-01 → SR-01 → 1.4.4 Calculate Task Priorities → F.1.4 → C.2.4 Task Priority Subsystem → VT-1.4.4 / AC-01 → `getRanked` / `scoreTask` → next-task card.
+
+Recorded model–build divergences: (1) the model's UC.3.10–UC.3.11 Review / Confirm step is not implemented — saving inputs replans directly (1.4.6); (2) the allocation function ranks the raw profile internally instead of receiving the Prioritized Task Set (CR-6); (3) LMS, calendar and LLM interfaces (1.1.1–1.1.3, 1.2.1, 1.2.2, 1.2.5, 1.2.6, 1.3.3–1.3.6, 1.3.9, 1.3.10) are deferred; an LLM advisory prototype exists only in `extensions/llm-advice/`.
 
 Proposed walking-skeleton demonstration:
 1. State StudyFlow's system boundary and current manual-entry scope.
@@ -374,14 +376,13 @@ A runnable skeleton may cover one path while other requirements are pending. Cre
 | Threshold approval | Approval or revision of MOS-01–MOS-10 numerical targets | Distinguishes proposed targets from agreed acceptance gates. |
 | Evidence | Actual demo, test output, pilot records, and CI link | Supports submission claims; currently unavailable. |
 
-All owners and decision dates are pending team assignment. Once supplied, update this same SPEC.md, link actual files and entities, and record the approved version. Changes to approved SRs must be synchronized with the Google Doc and Innoslate.
+Status (v1.0): implemented decisions — score = 0.62 × urgency + 0.38 × workload pressure with tie-breakers (earlier deadline, more remaining work, fixed ID); 7-day horizon; sessions ≤ 90 min; overlapping windows merged; local browser storage with workspaces. Still open: MOS threshold approval, student pilot, authenticated access, confirm step. All owners and decision dates are pending team assignment. Once supplied, update this same SPEC.md, link actual files and entities, and record the approved version. Changes to approved SRs must be synchronized with the Google Doc and Innoslate.
 
 ## 9. Provenance and change record
 
-This draft was prepared with AI assistance from the team's Google Doc and the user's request to produce a SPEC.md for the desktop. It preserves the source requirement statements, acceptance criteria, and proposed targets. Sections 3–8 contain explicitly proposed contracts, fixtures, and implementation handoff details.
-
-Read-only repository inventory, main-branch metadata, and README inspection were performed. No source interview, application code execution, pilot, or Innoslate mutation was performed while creating this file. The team must review technical decisions and verify all implementation/evidence claims before submission.
+Version 0.1 was drafted with AI assistance from the team's Google Doc and reviewed by the team. Version 1.0 updates the status, evidence and traceability sections from the repository contents: the final build, the modular build and its verification run, the Chapter 10 measurements and the Innoslate exports. Source requirement statements, acceptance criteria and proposed MOS targets in Section 2 are unchanged. Evidence lines state the build each result applies to; results from the modular build or the measured 3.0 build are not claimed for the final single-file build beyond demonstration.
 
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-10-05 | Initial source-aligned draft for N-01–N-10 and SR-01–SR-10; proposed contracts and pending decisions documented. |
+| 1.0 | 2026-12-16 | Final submission: repository contents, verification evidence per SR, implemented decisions, trace table with code/tests, and model–build divergences. |

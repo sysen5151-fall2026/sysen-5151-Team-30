@@ -1,0 +1,227 @@
+{
+  "source_file": "studyflow_demo.html",
+  "source_commit": "candidate derived from 87f9089; not committed",
+  "sha256": "9e12ca2600f7451b80617dd7fb4070d8b88fa81c666817032e42c4b6b2f15f82",
+  "executed_at": "2026-12-06T00:12:20.645Z",
+  "runtime": "v22.16.0",
+  "platform": "linux",
+  "fixed_planning_time": "2026-12-04T09:00:00-05:00",
+  "method": "Node vm; original inline script with test-only exposure hook; simulated DOM and localStorage. No real browser or actual file-origin persistence verified.",
+  "checks": [
+    {
+      "id": "CORE-01",
+      "expected": "Source initializes from built-in seed in empty simulated storage",
+      "observed": {
+        "seedTasks": 4,
+        "initialStorageEntries": 0,
+        "dashboardRendered": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "CORE-02",
+      "expected": "QA Project Report ranked first",
+      "observed": [
+        "QA Project Report",
+        "QA Exam Review"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "CORE-03",
+      "expected": "150 min in two nonoverlapping blocks, 14:00–16:30 ET, no shortfall",
+      "observed": {
+        "blocks": [
+          {
+            "task": "QA Project Report",
+            "start": "2026-12-05T19:00:00.000Z",
+            "end": "2026-12-05T20:30:00.000Z",
+            "minutes": 90
+          },
+          {
+            "task": "QA Exam Review",
+            "start": "2026-12-05T20:30:00.000Z",
+            "end": "2026-12-05T21:30:00.000Z",
+            "minutes": 60
+          }
+        ],
+        "shortfalls": [],
+        "scheduled": 150,
+        "unscheduled": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "CORE-04",
+      "expected": "Save recalculates 210 min demand against 150 min capacity; reports 60 min shortage on lower-ranked QA Exam Review (priority allocation expectation)",
+      "observed": {
+        "blocks": [
+          {
+            "task": "QA Project Report",
+            "start": "2026-12-05T19:00:00.000Z",
+            "end": "2026-12-05T20:30:00.000Z",
+            "minutes": 90
+          },
+          {
+            "task": "QA Project Report",
+            "start": "2026-12-05T20:30:00.000Z",
+            "end": "2026-12-05T21:30:00.000Z",
+            "minutes": 60
+          }
+        ],
+        "shortfalls": [
+          {
+            "task": "QA Exam Review",
+            "minutes": 60
+          }
+        ],
+        "scheduled": 150,
+        "unscheduled": 60
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "CORE-04A",
+      "expected": "Aggregate workload after save: 150 min scheduled and 60 min unscheduled, regardless of task allocation",
+      "observed": {
+        "blocks": [
+          {
+            "task": "QA Project Report",
+            "start": "2026-12-05T19:00:00.000Z",
+            "end": "2026-12-05T20:30:00.000Z",
+            "minutes": 90
+          },
+          {
+            "task": "QA Project Report",
+            "start": "2026-12-05T20:30:00.000Z",
+            "end": "2026-12-05T21:30:00.000Z",
+            "minutes": 60
+          }
+        ],
+        "shortfalls": [
+          {
+            "task": "QA Exam Review",
+            "minutes": 60
+          }
+        ],
+        "scheduled": 150,
+        "unscheduled": 60
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "CORE-05",
+      "expected": "Reinitialization from simulated storage restores records and same plan",
+      "observed": {
+        "restored": [
+          {
+            "name": "QA Project Report",
+            "minutes": 150
+          },
+          {
+            "name": "QA Exam Review",
+            "minutes": 60
+          }
+        ],
+        "plan": {
+          "blocks": [
+            {
+              "task": "QA Project Report",
+              "start": "2026-12-05T19:00:00.000Z",
+              "end": "2026-12-05T20:30:00.000Z",
+              "minutes": 90
+            },
+            {
+              "task": "QA Project Report",
+              "start": "2026-12-05T20:30:00.000Z",
+              "end": "2026-12-05T21:30:00.000Z",
+              "minutes": 60
+            }
+          ],
+          "shortfalls": [
+            {
+              "task": "QA Exam Review",
+              "minutes": 60
+            }
+          ],
+          "scheduled": 150,
+          "unscheduled": 60
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "CORE-06",
+      "expected": "Overlapping availability never produces overlapping sessions or >150 unique min",
+      "observed": {
+        "blocks": [
+          {
+            "task": "Overlap A",
+            "start": "2026-12-05T17:00:00.000Z",
+            "end": "2026-12-05T18:30:00.000Z",
+            "minutes": 90
+          },
+          {
+            "task": "Overlap B",
+            "start": "2026-12-05T18:30:00.000Z",
+            "end": "2026-12-05T19:30:00.000Z",
+            "minutes": 60
+          }
+        ],
+        "shortfalls": [
+          {
+            "task": "Overlap B",
+            "minutes": 30
+          }
+        ],
+        "scheduled": 150,
+        "unscheduled": 30
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "CORE-07",
+      "expected": "120 unfinished overdue minutes explicitly reported, no scheduled block",
+      "observed": {
+        "blocks": [],
+        "shortfalls": [
+          {
+            "task": "Overdue QA",
+            "minutes": 120
+          }
+        ],
+        "scheduled": 0,
+        "unscheduled": 120
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "CORE-08",
+      "expected": "One 150-minute task fits a 150-minute window as 90 + 60 min sessions, zero shortfall",
+      "observed": {
+        "blocks": [
+          {
+            "task": "Single 150-minute task",
+            "start": "2026-12-05T19:00:00.000Z",
+            "end": "2026-12-05T20:30:00.000Z",
+            "minutes": 90
+          },
+          {
+            "task": "Single 150-minute task",
+            "start": "2026-12-05T20:30:00.000Z",
+            "end": "2026-12-05T21:30:00.000Z",
+            "minutes": 60
+          }
+        ],
+        "shortfalls": [],
+        "scheduled": 150,
+        "unscheduled": 0
+      },
+      "status": "PASS"
+    }
+  ],
+  "summary": {
+    "pass": 9,
+    "fail": 0
+  }
+}

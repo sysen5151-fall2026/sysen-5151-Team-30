@@ -1,0 +1,13 @@
+{
+  "base_commit": "87f908919b21ae6c668f0c7736c6ddad147b3f0c",
+  "status": "unmerged review candidate",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "files": {
+    "server.py": "347ffc36329bb734486672585551f87ef637559bb1950a74936177532a466951",
+    "Study Flow/studyflow_demo.html": "9e12ca2600f7451b80617dd7fb4070d8b88fa81c666817032e42c4b6b2f15f82",
+    "tests/test_api.py": "f7ec19d48de6b912f572cffbf224717ee66116d2b3ab287801e8695beae56ec0",
+    "tests/run_core_checks.js": "7f1a29119380799b9b6f77d96868a86c0f4c0494efc6eaddb8d7f063d4d6c662",
+    "INTEGRATION_SETUP.md": "720ead65fb3e1dbbca69f4d23e80723d18393cb2a3c0988a91ce82c9de598b58",
+    "MODEL_RECONCILIATION.md": "e551542b4eb407858c8a645562cc806ff856356f5f4e904bef64b890d413b328"
+  }
+}

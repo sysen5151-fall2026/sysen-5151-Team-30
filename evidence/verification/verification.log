@@ -1,0 +1,60 @@
+
+## JavaScript syntax: Study Flow/js/planning.js
+
+
+## JavaScript syntax: Study Flow/js/storage.js
+
+
+## JavaScript syntax: Study Flow/js/app.js
+
+
+## JavaScript syntax: tests/js_cases.cjs
+
+
+## Native model / code / test / contract references
+PASS: 5 native function allocations; 18 CR source/allocation rows; 31 mapped tests; 9 local operations; 51 portable links.
+Scope: baseline/reference consistency only; not full schema conformance or requirement acceptance.
+
+
+## Requirement-named unittest suite
+test_1_4_3_remaining_work (test_functional_requirements.FunctionalRequirements.test_1_4_3_remaining_work) ... ok
+test_CR_01_constraints_validation (test_functional_requirements.FunctionalRequirements.test_CR_01_constraints_validation) ... ok
+test_CR_01_normalized_constraints_positive (test_functional_requirements.FunctionalRequirements.test_CR_01_normalized_constraints_positive) ... ok
+test_CR_02_commitments_and_overlap_normalization (test_functional_requirements.FunctionalRequirements.test_CR_02_commitments_and_overlap_normalization) ... ok
+test_CR_02_dst_local_calendar_days (test_functional_requirements.FunctionalRequirements.test_CR_02_dst_local_calendar_days) ... ok
+test_CR_02_never_schedule_before_now (test_functional_requirements.FunctionalRequirements.test_CR_02_never_schedule_before_now) ... ok
+test_CR_03_long_window_multiple_sessions (test_functional_requirements.FunctionalRequirements.test_CR_03_long_window_multiple_sessions) ... ok
+test_CR_04_detect_invalid_proposal (test_functional_requirements.FunctionalRequirements.test_CR_04_detect_invalid_proposal) ... ok
+test_CR_05_valid_partial_plan_preserves_outputs (test_functional_requirements.FunctionalRequirements.test_CR_05_valid_partial_plan_preserves_outputs) ... ok
+test_CR_10_session_task_association (test_functional_requirements.FunctionalRequirements.test_CR_10_session_task_association) ... ok
+test_CR_12_repeatable_fixed_context (test_functional_requirements.FunctionalRequirements.test_CR_12_repeatable_fixed_context) ... ok
+test_CR_13_no_external_service_or_storage (test_functional_requirements.FunctionalRequirements.test_CR_13_no_external_service_or_storage) ... ok
+test_CR_16_representative_planning_time (test_functional_requirements.FunctionalRequirements.test_CR_16_representative_planning_time) ... ok
+test_CR_17_active_profile_separation (test_functional_requirements.FunctionalRequirements.test_CR_17_active_profile_separation) ... ok
+test_SR_01_priority_fixed_scenarios (test_functional_requirements.FunctionalRequirements.test_SR_01_priority_fixed_scenarios) ... ok
+test_SR_02_deadline_capacity_and_no_overlap (test_functional_requirements.FunctionalRequirements.test_SR_02_deadline_capacity_and_no_overlap) ... ok
+test_SR_02_twelve_feasible_scenarios (test_functional_requirements.FunctionalRequirements.test_SR_02_twelve_feasible_scenarios) ... ok
+test_SR_03_UI_availability_updates_schedule (test_functional_requirements.FunctionalRequirements.test_SR_03_UI_availability_updates_schedule) ... ok
+test_SR_03_UI_boot_save_edit_replan (test_functional_requirements.FunctionalRequirements.test_SR_03_UI_boot_save_edit_replan) ... ok
+test_SR_03_UI_completion_updates_schedule (test_functional_requirements.FunctionalRequirements.test_SR_03_UI_completion_updates_schedule) ... ok
+test_SR_03_UI_creation_updates_schedule (test_functional_requirements.FunctionalRequirements.test_SR_03_UI_creation_updates_schedule) ... ok
+test_SR_03_UI_deadline_updates_schedule (test_functional_requirements.FunctionalRequirements.test_SR_03_UI_deadline_updates_schedule) ... ok
+test_SR_03_UI_failed_save_rolls_back (test_functional_requirements.FunctionalRequirements.test_SR_03_UI_failed_save_rolls_back) ... ok
+test_SR_03_UI_workload_updates_schedule (test_functional_requirements.FunctionalRequirements.test_SR_03_UI_workload_updates_schedule) ... ok
+test_SR_03_what_if_preview_matches_applied_window (test_functional_requirements.FunctionalRequirements.test_SR_03_what_if_preview_matches_applied_window) ... ok
+test_SR_04_overdue_and_empty_availability (test_functional_requirements.FunctionalRequirements.test_SR_04_overdue_and_empty_availability) ... ok
+test_SR_04_three_shortfall_scenarios (test_functional_requirements.FunctionalRequirements.test_SR_04_three_shortfall_scenarios) ... ok
+test_SR_06_UI_reopen_and_invalid_saved_profile (test_functional_requirements.FunctionalRequirements.test_SR_06_UI_reopen_and_invalid_saved_profile) ... ok
+test_SR_06_storage_roundtrip_and_write_failure (test_functional_requirements.FunctionalRequirements.test_SR_06_storage_roundtrip_and_write_failure) ... ok
+test_SR_07_UI_switch_keeps_profile_data_separate (test_functional_requirements.FunctionalRequirements.test_SR_07_UI_switch_keeps_profile_data_separate) ... ok
+test_SR_08_CR_12_twelve_scenarios_three_runs (test_functional_requirements.FunctionalRequirements.test_SR_08_CR_12_twelve_scenarios_three_runs) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.963s
+
+OK
+
+
+## Portable HTML assembly
+/tmp/claude-0/s/071789840303/scratchpad/z2/StudyFlow-D-handoff/build/StudyFlow-3.0-fixed-standalone.html
+

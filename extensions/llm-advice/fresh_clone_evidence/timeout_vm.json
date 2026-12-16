@@ -1,0 +1,58 @@
+{
+  "method": "Node VM, simulated DOM/localStorage, production handlers and HTTP requests; no real browser",
+  "checks": [
+    {
+      "id": "VM-01",
+      "status": "PASS",
+      "scheduled": 150,
+      "shortfall": 0
+    },
+    {
+      "id": "VM-TIMEOUT",
+      "status": "PASS",
+      "path": "/api/advice",
+      "http_status": 503,
+      "elapsed_s": 25.087441323,
+      "message": "Advice unavailable or rejected. Your study plan is unchanged."
+    },
+    {
+      "id": "VM-CONTAIN",
+      "status": "PASS",
+      "plan_unchanged": true,
+      "storage_unchanged": true
+    },
+    {
+      "id": "VM-REPLAN",
+      "status": "PASS",
+      "scheduled": 150,
+      "shortfall": 60
+    },
+    {
+      "id": "VM-RESTORE",
+      "status": "PASS",
+      "plan_equal": true,
+      "storage_equal": true
+    },
+    {
+      "id": "VM-RECOVERY",
+      "status": "PASS",
+      "path": "/api/advice",
+      "http_status": 200,
+      "elapsed_s": 0.011519051999999646,
+      "message": "Review availability or workload: 60 minutes remain unscheduled.",
+      "model_response": "deterministic HTTP test double"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/api/advice",
+      "http_status": 503,
+      "elapsed_s": 25.087441323
+    },
+    {
+      "path": "/api/advice",
+      "http_status": 200,
+      "elapsed_s": 0.011519051999999646
+    }
+  ]
+}
